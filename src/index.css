@@ -1028,3 +1028,60 @@ tbody tr:last-child td {
   border-color: var(--gold);
   background: var(--gold-tint);
 }
+
+/* ===== Croquis: pista, DJ y otros elementos ===== */
+.croquis-elemento {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.croquis-elemento:active {
+  cursor: grabbing;
+}
+
+.croquis-elemento svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.croquis-elemento.tipo-dj {
+  background: #2d2d2d;
+  border: 2px solid #141414;
+}
+
+.croquis-elemento.tipo-otro {
+  background: rgba(168, 121, 15, 0.18);
+  border: 2px dashed var(--gold);
+}
+
+.croquis-elemento-nombre {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.croquis-elemento.tipo-dj .croquis-elemento-nombre {
+  background: transparent;
+  color: #fff;
+}
+
+.croquis-elemento.seleccionada {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
