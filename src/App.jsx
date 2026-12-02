@@ -3,10 +3,12 @@ import GraduadosTab from './components/GraduadosTab.jsx'
 import ProveedoresTab from './components/ProveedoresTab.jsx'
 import ResumenTab from './components/ResumenTab.jsx'
 import MesasTab from './components/MesasTab.jsx'
+import CroquisTab from './components/CroquisTab.jsx'
 
 const TABS = [
   { key: 'graduados', label: 'Graduados & Invitados' },
   { key: 'mesas', label: 'Mesas' },
+  { key: 'croquis', label: 'Croquis' },
   { key: 'proveedores', label: 'Proveedores' },
   { key: 'resumen', label: 'Resumen' },
 ]
@@ -73,6 +75,7 @@ export default function App() {
       <main className="content">
         {tab === 'graduados' && <GraduadosTab />}
         {tab === 'mesas' && <MesasTab />}
+        {tab === 'croquis' && <CroquisTab />}
         {tab === 'proveedores' && <ProveedoresTab />}
         {tab === 'resumen' && <ResumenTab />}
       </main>

@@ -897,3 +897,134 @@ tbody tr:last-child td {
   font-size: 16px;
   border-bottom: none;
 }
+
+/* ===== Pestaña Croquis ===== */
+.croquis-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .croquis-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.croquis-aviso {
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--bg-elev-2);
+}
+
+.croquis-aviso.activo {
+  background: var(--gold-tint);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.croquis-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.croquis-plano {
+  position: relative;
+  width: 100%;
+  min-width: 760px;
+  aspect-ratio: 1226 / 912;
+  background: url('/croquis-salon.png') center / 100% 100% no-repeat;
+}
+
+.croquis-plano.colocando {
+  cursor: crosshair;
+}
+
+.croquis-mesa {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.croquis-mesa:active {
+  cursor: grabbing;
+}
+
+.croquis-mesa-forma {
+  width: 100%;
+  height: 100%;
+}
+
+.croquis-mesa-forma svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.croquis-mesa-num {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.croquis-mesa.seleccionada .croquis-mesa-forma {
+  filter: drop-shadow(0 0 4px var(--gold));
+}
+
+.croquis-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.croquis-acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.croquis-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.croquis-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.croquis-chip small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.croquis-chip.activo {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
