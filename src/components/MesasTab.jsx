@@ -17,6 +17,8 @@ const PALETA = [
   '#c9a227',
 ]
 
+const FORMAS_ORDEN = ['Redonda', 'Rectangular', 'Cuadrada grande', 'Cuadrada chica']
+
 function etiquetaMesa(m) {
   if (m.tipo === 'cuadrada') return m.capacidad <= 8 ? 'Cuadrada chica' : 'Cuadrada grande'
   if (m.tipo === 'rectangular') return 'Rectangular'
@@ -59,6 +61,8 @@ export default function MesasTab() {
   const [filtroMin, setFiltroMin] = useState('')
   const [filtroMax, setFiltroMax] = useState('')
   const [filtroGrupito, setFiltroGrupito] = useState('')
+  // Filtro de las tarjetas de mesas por forma/tamaño ('' = todas)
+  const [filtroForma, setFiltroForma] = useState('')
 
   async function load() {
     setLoading(true)
@@ -306,13 +310,37 @@ export default function MesasTab() {
 
       {error && <div className="error-banner">{error}</div>}
 
+      {!loading && mesas.length > 0 && (
+        <div className="filtro-pendientes">
+          <span className="filtro-pendientes-label">Ver mesas:</span>
+          <select value={filtroForma} onChange={(e) => setFiltroForma(e.target.value)}>
+            <option value="">Todas ({mesas.length})</option>
+            {FORMAS_ORDEN.map((forma) => {
+              const delTipo = mesas.filter((m) => etiquetaMesa(m) === forma)
+              if (delTipo.length === 0) return null
+              const libres = delTipo.reduce(
+                (s, m) => s + m.capacidad - (ocupadoPorMesa[m.id] || 0),
+                0
+              )
+              return (
+                <option key={forma} value={forma}>
+                  {forma} ({delTipo.length} mesas · {libres} libres)
+                </option>
+              )
+            })}
+          </select>
+        </div>
+      )}
+
       {loading ? (
         <div className="loading">Cargando…</div>
       ) : mesas.length === 0 ? (
         <div className="empty">Todavía no hay mesas. Agrega la primera con "+ Nueva mesa".</div>
       ) : (
         <div className="mesas-grid">
-          {mesas.map((m) => {
+          {mesas
+            .filter((m) => !filtroForma || etiquetaMesa(m) === filtroForma)
+            .map((m) => {
             const { filled, ocupantes } = construirFilled(m.id, m.capacidad)
             const ocupado = ocupantes.reduce((s, o) => s + o.cantidad, 0)
             return (
