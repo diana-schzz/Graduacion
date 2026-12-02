@@ -1,9 +1,26 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
 
+// Formas que se pueden elegir y su capacidad típica.
+// En la base de datos las dos cuadradas se guardan como tipo 'cuadrada';
+// la diferencia entre chica y grande es la capacidad.
+const FORMAS = {
+  circular: { label: 'Redonda', tipo: 'circular', capacidad: 9 },
+  rectangular: { label: 'Rectangular', tipo: 'rectangular', capacidad: 12 },
+  cuadrada_grande: { label: 'Cuadrada grande', tipo: 'cuadrada', capacidad: 12 },
+  cuadrada_chica: { label: 'Cuadrada chica', tipo: 'cuadrada', capacidad: 8 },
+}
+
+function formaDesdeMesa(mesa) {
+  if (mesa.tipo === 'cuadrada') return mesa.capacidad <= 8 ? 'cuadrada_chica' : 'cuadrada_grande'
+  return mesa.tipo === 'rectangular' ? 'rectangular' : 'circular'
+}
+
 export default function MesaModal({ mesa, onClose, onSaved }) {
   const [form, setForm] = useState(
-    mesa ? { ...mesa } : { nombre: '', tipo: 'circular', capacidad: 9 }
+    mesa
+      ? { ...mesa, forma: formaDesdeMesa(mesa) }
+      : { nombre: '', forma: 'circular', capacidad: 9 }
   )
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
@@ -12,9 +29,9 @@ export default function MesaModal({ mesa, onClose, onSaved }) {
   function update(field, value) {
     setForm((f) => {
       const next = { ...f, [field]: value }
-      // Al cambiar el tipo en una mesa nueva, sugiere la capacidad típica
-      if (field === 'tipo' && !isEdit) {
-        next.capacidad = value === 'circular' ? 9 : 12
+      // Al cambiar la forma, pone la capacidad típica (se puede ajustar después)
+      if (field === 'forma') {
+        next.capacidad = FORMAS[value].capacidad
       }
       return next
     })
@@ -31,7 +48,7 @@ export default function MesaModal({ mesa, onClose, onSaved }) {
 
     const payload = {
       nombre: form.nombre.trim(),
-      tipo: form.tipo,
+      tipo: FORMAS[form.forma].tipo,
       capacidad: Number(form.capacidad) || 1,
     }
 
@@ -72,9 +89,12 @@ export default function MesaModal({ mesa, onClose, onSaved }) {
           <div className="field-row">
             <div className="field">
               <label>Forma</label>
-              <select value={form.tipo} onChange={(e) => update('tipo', e.target.value)}>
-                <option value="circular">Circular</option>
-                <option value="rectangular">Rectangular</option>
+              <select value={form.forma} onChange={(e) => update('forma', e.target.value)}>
+                {Object.entries(FORMAS).map(([key, f]) => (
+                  <option key={key} value={key}>
+                    {f.label} ({f.capacidad})
+                  </option>
+                ))}
               </select>
             </div>
             <div className="field">

@@ -17,6 +17,12 @@ const PALETA = [
   '#c9a227',
 ]
 
+function etiquetaMesa(m) {
+  if (m.tipo === 'cuadrada') return m.capacidad <= 8 ? 'Cuadrada chica' : 'Cuadrada grande'
+  if (m.tipo === 'rectangular') return 'Rectangular'
+  return 'Redonda'
+}
+
 function EditIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -315,7 +321,7 @@ export default function MesasTab() {
                   <div>
                     <div className="mesa-card-title">{m.nombre}</div>
                     <div className="mesa-card-sub">
-                      {m.tipo === 'circular' ? 'Circular' : 'Rectangular'} · {ocupado}/{m.capacidad}
+                      {etiquetaMesa(m)} · {ocupado}/{m.capacidad}
                     </div>
                   </div>
                   <div className="row-actions">
